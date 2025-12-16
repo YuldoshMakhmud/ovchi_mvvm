@@ -77,9 +77,9 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: CormorantGaramond-Italic-VariableFont_wght
+    - family: CormorantGaramond-VariableFont_wght
       fonts:
-        - asset: assets/fonts/CormorantGaramond-Italic-VariableFont_wght.ttf
+        - asset: assets/fonts/CormorantGaramond-VariableFont_wght.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro
