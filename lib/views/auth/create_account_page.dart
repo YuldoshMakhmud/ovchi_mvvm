@@ -27,7 +27,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
             children: [
               SizedBox(height: 60),
 
-              Image.asset("assets/images/login.jpg"),
+              Image.asset("assets/images/login.jpg", width: 150),
 
               SizedBox(height: 20),
 

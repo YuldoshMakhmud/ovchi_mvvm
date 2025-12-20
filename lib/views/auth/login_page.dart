@@ -24,8 +24,7 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Image.asset("assets/images/login.jpg"),
-
+              Image.asset("assets/images/login.jpg", width: 150),
               SizedBox(height: 20),
 
               Text(
@@ -88,6 +87,7 @@ class _LoginPageState extends State<LoginPage> {
                                 .loginWithEmailAndPassword(
                                   emailTextEditingController.text.trim(),
                                   passwordTextEditingController.text.trim(),
+                                  context,
                                 )
                                 .then((status) {
                                   if (status == "Login Successful") {

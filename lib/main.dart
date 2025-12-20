@@ -1,12 +1,26 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:ovchi/providers/cart_provider.dart';
+import 'package:ovchi/providers/user_provider.dart';
+import 'package:ovchi/views/auth/check_user_status.dart';
 import 'package:ovchi/views/auth/create_account_page.dart';
 import 'package:ovchi/views/auth/login_page.dart';
 import 'package:ovchi/views/bottonNav/home_page.dart';
+import 'package:ovchi/views/bottonNav/navPages/cart_page.dart';
+import 'package:ovchi/views/bottonNav/navPages/orders/order_details_page.dart';
+import 'package:ovchi/views/bottonNav/navPages/orders/orders_page.dart';
+import 'package:ovchi/views/bottonNav/navPages/profile/edit_profile_page.dart';
+import 'package:ovchi/views/checkout/checkout_page.dart';
+import 'package:ovchi/views/coupons/coupons_page.dart';
+import 'package:ovchi/views/products/product_details_page.dart';
+import 'package:ovchi/views/products/show_products_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  Firebase.initializeApp();
+
+  await Firebase.initializeApp();
+
   runApp(const MyApp());
 }
 
@@ -15,19 +29,34 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'Ovchi App',
-      theme: ThemeData(
-        fontFamily: 'CormorantGaramond-VariableFont_wght',
-        colorScheme: .fromSeed(seedColor: Color(0xFFEAF4F8)),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (context) => UserProvider()),
+        ChangeNotifierProvider(create: (context) => CartProvider()),
+      ],
+      child: MaterialApp(
+        title: 'ovchi',
+        debugShowCheckedModeBanner: false,
+        theme: ThemeData(
+          fontFamily: 'CormorantGaramond-VariableFont_wght',
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
+          useMaterial3: true,
+        ),
+        routes: {
+          "/": (context) => CheckUserStatus(),
+          "/login": (context) => LoginPage(),
+          "/signup": (context) => CreateAccountPage(),
+          "/home": (context) => HomePage(),
+          "/show_specific_products": (context) => ShowProductsPage(),
+          "/product_details": (context) => ProductDetailsPage(),
+          "/coupons": (context) => CouponsPage(),
+          "/cart": (context) => CartPage(),
+          "/checkout": (context) => CheckoutPage(),
+          "/edit_profile": (context) => EditProfilePage(),
+          "/orders": (context) => OrdersPage(),
+          "/order_details": (context) => OrderDetailsPage(),
+        },
       ),
-      routes: {
-        "/login": (context) => const LoginPage(),
-        "/signup": (context) => const CreateAccountPage(),
-        '/home': (context) => const HomePage(),
-      },
-      home: LoginPage(),
     );
   }
 }
