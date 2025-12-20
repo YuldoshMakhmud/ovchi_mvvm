@@ -152,7 +152,7 @@ class _BannerProductsState extends State<BannerProducts> {
                                   price: products[i].new_price_Product,
                                   discountPercentage: int.parse(
                                     commonViewModel.getDiscountPercentage(
-                                      products[i].old_price_Product,
+                                      products[i].old_price_Product ?? 0,
                                       products[i].new_price_Product,
                                     ),
                                   ),

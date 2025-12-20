@@ -48,23 +48,20 @@ class _CartPageState extends State<CartPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.shopping_cart_outlined,
-                      size: 60,
-                      color: Colors.grey.shade400,
-                    ),
+                    Image.asset("assets/images/cart.png", width: 100),
                     const SizedBox(height: 12),
                     const Text(
-                      "Your cart is empty.",
+                      "Savatingiz bo'sh",
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w500,
+                        color: Color(0xFF0B7285),
                       ),
                     ),
                     const SizedBox(height: 6),
                     Text(
-                      "you haven’t added any product to your cart yet.",
-                      style: TextStyle(color: Colors.grey.shade500),
+                      "Mahsulot qo'shish uchun Asosiy sahifga o'ting",
+                      style: TextStyle(color: Color(0xFF0B7285)),
                     ),
                   ],
                 ),
@@ -84,7 +81,7 @@ class _CartPageState extends State<CartPage> {
                       new_price_Product:
                           value.productsList[index].new_price_Product,
                       old_price_Product:
-                          value.productsList[index].old_price_Product,
+                          value.productsList[index].old_price_Product ?? 0,
                       maxQuantity: value.productsList[index].maxQuantityProduct,
                       chosenQuantity: value.cartItemsList[index].quantity,
                       productID: value.productsList[index].idProduct,

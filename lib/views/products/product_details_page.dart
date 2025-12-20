@@ -90,7 +90,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       SizedBox(width: 8),
                       Icon(Icons.arrow_downward, color: Colors.green, size: 20),
                       Text(
-                        "${commonViewModel.getDiscountPercentage(args.old_price_Product, args.new_price_Product)}%",
+                        "${commonViewModel.getDiscountPercentage(args.old_price_Product ?? 0, args.new_price_Product ?? 0)}%",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,

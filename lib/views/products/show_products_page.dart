@@ -120,7 +120,7 @@ class _ShowProductsPageState extends State<ShowProductsPage> {
                                   size: 14,
                                 ),
                                 Text(
-                                  "${commonViewModel.getDiscountPercentage(product.old_price_Product, product.new_price_Product)}%",
+                                  "${commonViewModel.getDiscountPercentage(product.old_price_Product ?? 0, product.new_price_Product ?? 0)}%",
                                   style: TextStyle(
                                     fontSize: 15,
                                     color: Colors.green,
