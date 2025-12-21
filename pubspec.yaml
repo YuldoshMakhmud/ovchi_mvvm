@@ -40,6 +40,9 @@ dependencies:
   provider: ^6.1.5+1
   carousel_slider: ^5.1.1
   intl: ^0.20.2
+  image_picker: ^1.0.4
+  http: ^1.2.0
+  firebase_storage: ^13.0.5
 
 dev_dependencies:
   flutter_test:
@@ -80,9 +83,9 @@ flutter:
   # list giving the asset and other descriptors for the font. For
   # example:
   fonts:
-    - family: CormorantGaramond-VariableFont_wght
+    - family: Roboto-VariableFont_wdth,wght
       fonts:
-        - asset: assets/fonts/CormorantGaramond-VariableFont_wght.ttf
+        - asset: assets/fonts/Roboto-VariableFont_wdth,wght.ttf
   #       - asset: fonts/Schyler-Italic.ttf
   #         style: italic
   #   - family: Trajan Pro

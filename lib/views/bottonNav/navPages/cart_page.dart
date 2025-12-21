@@ -125,10 +125,8 @@ class _CartPageState extends State<CartPage> {
                 children: [
                   Row(
                     children: [
-                      const Icon(Icons.monetization_on, color: Colors.green),
-                      const SizedBox(width: 4),
                       Text(
-                        "Total: ${value.totalCost}",
+                        "Jami: ${value.totalCost} UZS",
                         style: const TextStyle(
                           fontSize: 20,
                           fontWeight: FontWeight.bold,

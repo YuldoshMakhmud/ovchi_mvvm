@@ -1,5 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:ovchi/views/checkout/payment.dart';
 import 'package:provider/provider.dart';
 import 'package:ovchi/providers/cart_provider.dart';
 import 'package:ovchi/providers/user_provider.dart';
@@ -38,7 +39,7 @@ class MyApp extends StatelessWidget {
         title: 'ovchi',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
-          fontFamily: 'CormorantGaramond-VariableFont_wght',
+          fontFamily: 'Roboto-VariableFont_wdth,wght',
           colorScheme: ColorScheme.fromSeed(seedColor: Colors.white),
           useMaterial3: true,
         ),
@@ -55,6 +56,7 @@ class MyApp extends StatelessWidget {
           "/edit_profile": (context) => EditProfilePage(),
           "/orders": (context) => OrdersPage(),
           "/order_details": (context) => OrderDetailsPage(),
+          "/payment": (context) => PaymentPage(),
         },
       ),
     );

@@ -70,7 +70,27 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text("Order Details"), centerTitle: true),
+      appBar: AppBar(
+        backgroundColor: Color(0xFF0B7285),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Image.asset("assets/images/appbar.png", height: 40),
+            SizedBox(width: 8),
+            Text(
+              " Buyurtma tafsilotlari",
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ],
+        ),
+
+        centerTitle: true,
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(12),
         child: Column(
@@ -79,7 +99,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             sectionCardUI(
               Icons.location_on,
               Colors.blue,
-              "Delivery Information",
+              "Yetkazib berish ma'lumotlari",
               [
                 "Order ID: ${args.id_order}",
                 "Ordered on: ${dateTimeFormat.format(DateTime.fromMillisecondsSinceEpoch(args.created_at))}",
@@ -94,7 +114,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
             sectionCardUI(
               Icons.shopping_bag,
               Colors.orange,
-              "Ordered Items",
+              "Buyurtma mahsulotlari",
               [],
               child: Column(
                 children: args.productsList.map((e) {
@@ -126,12 +146,12 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                         const SizedBox(width: 12),
                         Expanded(
                           child: Text(
-                            "${e.name}\n💲${e.single_price} × ${e.quantity}",
+                            "${e.name}\n UZS${e.single_price} × ${e.quantity}",
                             style: const TextStyle(fontSize: 14),
                           ),
                         ),
                         Text(
-                          "💲${e.total_price}",
+                          " UZS${e.total_price}",
                           style: const TextStyle(fontSize: 15),
                         ),
                       ],
@@ -143,10 +163,10 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
 
             SizedBox(height: 12),
 
-            sectionCardUI(Icons.payments, Colors.green, "Payment Overview", [
-              "Discount: 💲${args.discount}",
-              "Total: 💲${args.total}",
-              "Status: ${args.status.replaceAll("_", " ")}",
+            sectionCardUI(Icons.payments, Colors.green, "To'lov tafsilotlari", [
+              "Chegirma: UZS ${args.discount}",
+              "Jami: UZS ${args.total}",
+              "Holati: ${args.status.replaceAll("_", " ")}",
             ]),
 
             SizedBox(height: 17),
@@ -157,7 +177,7 @@ class _OrderDetailsPageState extends State<OrderDetailsPage> {
                 child: ElevatedButton.icon(
                   icon: const Icon(Icons.edit, color: Colors.white),
                   label: const Text(
-                    "Update My Order",
+                    "Ma'lumotlarni yangilash",
                     style: TextStyle(fontSize: 16, color: Colors.white),
                   ),
                   style: ElevatedButton.styleFrom(

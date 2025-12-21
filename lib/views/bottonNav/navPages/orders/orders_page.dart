@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:ovchi/viewModel/order_view_model.dart';
+import 'package:ovchi/views/bottonNav/home_page.dart';
 
 import '../../../../models/order_model.dart';
 import '../../../../models/order_product_model.dart';
@@ -55,6 +56,15 @@ class _OrdersPageState extends State<OrdersPage> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Color(0xFF0B7285),
+        leading: IconButton(
+          icon: Icon(Icons.arrow_back, color: Colors.white),
+          onPressed: () {
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => const HomePage()),
+            );
+          },
+        ),
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
@@ -71,9 +81,9 @@ class _OrdersPageState extends State<OrdersPage> {
             ),
           ],
         ),
-
         centerTitle: true,
       ),
+
       body: StreamBuilder(
         stream: orderViewModel.fetchOrders(),
         builder: (context, dataSnapshot) {
@@ -139,7 +149,7 @@ class _OrdersPageState extends State<OrdersPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "${totalQuantityCalculator(order.productsList)} items: 💲${order.total}",
+                                  "${totalQuantityCalculator(order.productsList)} items: ${order.total} UZS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,

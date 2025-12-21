@@ -2,7 +2,6 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:ovchi/viewModel/common_view_model.dart';
-
 import '../../models/cart_model.dart';
 import '../../providers/cart_provider.dart';
 
@@ -36,16 +35,14 @@ class _CartItemState extends State<CartItem> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
-
     quantityCount = widget.chosenQuantity;
   }
 
   incrementQuantity(int maxQuantity) {
     if (quantityCount >= maxQuantity) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Maximum Quantity. Limit Reached.")),
+        const SnackBar(content: Text("Maximum Quantity. Limit Reached.")),
       );
       return;
     } else {
@@ -64,7 +61,6 @@ class _CartItemState extends State<CartItem> {
         context,
         listen: false,
       ).decreaseQuantityCount(widget.productID);
-
       setState(() {
         quantityCount--;
       });
@@ -74,22 +70,20 @@ class _CartItemState extends State<CartItem> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      child: Container(
-        width: double.infinity,
-        padding: EdgeInsets.all(11),
-        margin: EdgeInsets.all(11),
+      margin: const EdgeInsets.symmetric(vertical: 6, horizontal: 8),
+      child: Padding(
+        padding: const EdgeInsets.all(12.0),
         child: Column(
           children: [
             Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SizedBox(
                   height: 81,
                   width: 81,
                   child: Image.memory(widget.imageBytes, fit: BoxFit.cover),
                 ),
-                SizedBox(width: 10),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -98,46 +92,52 @@ class _CartItemState extends State<CartItem> {
                         widget.nameProduct,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
-                      SizedBox(height: 6),
-                      Row(
-                        children: [
-                          SizedBox(width: 2),
-                          Text(
-                            "💲${widget.old_price_Product}",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
-                              decoration: TextDecoration.lineThrough,
+                      const SizedBox(height: 6),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            Text(
+                              "${widget.old_price_Product} UZS",
+                              style: const TextStyle(
+                                fontSize: 14,
+                                decoration: TextDecoration.lineThrough,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 8),
-                          Text(
-                            "💲${widget.new_price_Product}",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w600,
+                            const SizedBox(width: 8),
+                            Text(
+                              "${widget.new_price_Product} UZS",
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                              ),
                             ),
-                          ),
-                          SizedBox(width: 8),
-                          Icon(
-                            Icons.arrow_downward,
-                            color: Colors.green,
-                            size: 20,
-                          ),
-                          Text(
-                            "${commonViewModel.getDiscountPercentage(widget.old_price_Product, widget.new_price_Product)}%",
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.bold,
-                              color: Colors.green,
+                            const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 6,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.green.shade100,
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                "${commonViewModel.getDiscountPercentage(widget.old_price_Product, widget.new_price_Product)}%",
+                                style: const TextStyle(
+                                  fontSize: 14,
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.green,
+                                ),
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -153,54 +153,65 @@ class _CartItemState extends State<CartItem> {
                 ),
               ],
             ),
-            SizedBox(height: 16),
+            const SizedBox(height: 12),
             Row(
               children: [
-                Text(
-                  "Quantity:",
+                const Text(
+                  "Soni:",
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Container(
-                  height: 40,
-                  width: 40,
+                  height: 36,
+                  width: 36,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                     color: Colors.grey.shade300,
                   ),
                   child: IconButton(
+                    padding: EdgeInsets.zero,
                     onPressed: () {
                       incrementQuantity(widget.maxQuantity);
                     },
-                    icon: Icon(Icons.add),
+                    icon: const Icon(Icons.add, size: 18),
                   ),
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Text(
                   "$quantityCount",
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                SizedBox(width: 8),
+                const SizedBox(width: 8),
                 Container(
-                  height: 40,
-                  width: 40,
+                  height: 36,
+                  width: 36,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(8),
                     color: Colors.grey.shade300,
                   ),
                   child: IconButton(
+                    padding: EdgeInsets.zero,
                     onPressed: () {
                       decrementQuantity();
                     },
-                    icon: Icon(Icons.remove),
+                    icon: const Icon(Icons.remove, size: 18),
                   ),
                 ),
-                Spacer(),
-                Text("Total:"),
-                SizedBox(width: 8),
+                const Spacer(),
+                const Text(
+                  "Jami:",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(width: 8),
                 Text(
-                  "💲${widget.new_price_Product * quantityCount}",
-                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                  "${widget.new_price_Product * quantityCount} UZS",
+                  style: const TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ],
             ),

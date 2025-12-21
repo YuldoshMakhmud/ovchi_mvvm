@@ -70,7 +70,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   Row(
                     children: [
                       Text(
-                        "💲${args.old_price_Product}",
+                        "${args.old_price_Product} UZS",
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w500,
@@ -80,7 +80,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                       SizedBox(width: 10),
                       Text(
-                        "💲${args.new_price_Product}",
+                        "${args.new_price_Product} UZS",
                         style: TextStyle(
                           fontSize: 22,
                           fontWeight: FontWeight.w800,
@@ -118,7 +118,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       Text(
                         args.maxQuantityProduct == 0
                             ? "Currently out of stock"
-                            : "Only ${args.maxQuantityProduct} left — order soon!",
+                            : "Faqat ${args.maxQuantityProduct} Qoldi — Tezroq Sotib Oling!",
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w500,
@@ -190,7 +190,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       );
                     },
                     icon: const Icon(Icons.add_shopping_cart_outlined),
-                    label: const Text("Add to Cart"),
+                    label: const Text("Savatga qo'shish"),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.green,
                       foregroundColor: Colors.white,
@@ -213,7 +213,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       Navigator.pushNamed(context, "/checkout");
                     },
                     icon: const Icon(Icons.flash_on_outlined),
-                    label: const Text("Buy Now"),
+                    label: const Text("Tez sotib olish"),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white70,
                       foregroundColor: Colors.green,

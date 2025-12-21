@@ -66,7 +66,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         Icon(Icons.local_shipping_outlined, size: 20),
                         SizedBox(width: 6),
                         Text(
-                          "Delivery Details",
+                          "Yetkazib berish ma'lumotlari",
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.w500,
@@ -119,7 +119,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                         Icon(Icons.discount_outlined, size: 20),
                         SizedBox(width: 6),
                         Text(
-                          "Have a coupon?",
+                          "Kupon bormi?",
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
                       ],
@@ -193,17 +193,17 @@ class _CheckoutPageState extends State<CheckoutPage> {
                       style: const TextStyle(fontSize: 16),
                     ),
                     Text(
-                      "Subtotal: 💲 ${cartData.totalCost}",
+                      "Subtotal: ${cartData.totalCost} UZS",
                       style: const TextStyle(fontSize: 16),
                     ),
                     Text(
-                      "Extra Discount: - 💲 $discountValue",
+                      "Extra Discount: - ${discountValue} UZS",
                       style: const TextStyle(fontSize: 16),
                     ),
 
                     const Divider(),
                     Text(
-                      "Total Payable: 💲 ${cartData.totalCost - discountValue}",
+                      "Total Payable: ${cartData.totalCost - discountValue} UZS",
                       style: const TextStyle(fontSize: 18),
                     ),
                   ],
@@ -292,7 +292,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
               paymentSuccess = true;
 
-              Navigator.pop(context);
+              Navigator.pushNamedAndRemoveUntil(
+                context,
+                "/payment",
+                (route) => false,
+              );
 
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
