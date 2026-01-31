@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:ovchi/views/widgets/cart_item.dart';
 
@@ -18,13 +19,11 @@ class _CartPageState extends State<CartPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF0B7285),
+        backgroundColor: Colors.blueAccent,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset("assets/images/appbar.png", height: 40),
-            SizedBox(width: 8),
             Text(
               "Mening savatim",
               style: TextStyle(
@@ -48,7 +47,7 @@ class _CartPageState extends State<CartPage> {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Image.asset("assets/images/cart.png", width: 100),
+                    Lottie.asset('assets/lottie/boat.json', width: 200),
                     const SizedBox(height: 12),
                     const Text(
                       "Savatingiz bo'sh",
@@ -91,7 +90,7 @@ class _CartPageState extends State<CartPage> {
               } else {
                 return Center(
                   child: Text(
-                    "your cart is empty.",
+                    "Savatingiz bo'sh",
                     style: TextStyle(fontSize: 16),
                   ),
                 );
@@ -139,9 +138,9 @@ class _CartPageState extends State<CartPage> {
                       Navigator.pushNamed(context, "/checkout");
                     },
                     icon: const Icon(Icons.arrow_forward),
-                    label: const Text("Checkout"),
+                    label: const Text("To'lov qilish"),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                      backgroundColor: Colors.blueAccent,
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(
                         horizontal: 18,

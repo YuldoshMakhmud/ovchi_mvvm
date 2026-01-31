@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:ovchi/viewModel/auth_view_model.dart';
 
 class CreateAccountPage extends StatefulWidget {
@@ -27,9 +28,9 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
             children: [
               SizedBox(height: 60),
 
-              Image.asset("assets/images/login.jpg", width: 150),
+              Lottie.asset('assets/lottie/boat.json', width: 350),
 
-              SizedBox(height: 20),
+              SizedBox(height: 50),
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -37,7 +38,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: const [
                     Text(
-                      "Sign Up",
+                      "Ro'yxatdan o'tish",
                       style: TextStyle(
                         fontSize: 40,
                         fontWeight: FontWeight.w700,
@@ -45,7 +46,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     ),
                     SizedBox(height: 4),
                     Text(
-                      "Create a new account and start Shopping.",
+                      "Yangi akkaunt yarating va xarid qilishni boshlang.",
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 16, color: Colors.grey),
                     ),
@@ -59,11 +60,11 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   validator: (value) =>
-                      value!.isEmpty ? "Name cannot be empty." : null,
+                      value!.isEmpty ? "Ism maydoni bo'sh bo'lmasin." : null,
                   controller: nameTextEditingController,
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
-                    label: Text("Name"),
+                    label: Text("Ism"),
                   ),
                 ),
               ),
@@ -74,7 +75,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   validator: (value) =>
-                      value!.isEmpty ? "Email cannot be empty." : null,
+                      value!.isEmpty ? "Email maydoni bo'sh bo'lmasin." : null,
                   controller: emailTextEditingController,
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
@@ -89,7 +90,7 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                 padding: const EdgeInsets.symmetric(horizontal: 20),
                 child: TextFormField(
                   validator: (value) => value!.length < 8
-                      ? "Password should have at least 8 characters."
+                      ? "Parol kamida 8 ta belgidan iborat bo'lishi kerak."
                       : null,
                   controller: passwordTextEditingController,
                   obscureText: true,
@@ -115,12 +116,10 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                             passwordTextEditingController.text.trim(),
                           )
                           .then((status) {
-                            if (status == "SignUp Successful") {
+                            if (status == "Ro'yxatdan o'tish muvaffaqiyatli") {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(
-                                    "Your Account Created Successfully.",
-                                  ),
+                                  content: Text("Yangi akkaunt yaratildi."),
                                 ),
                               );
 
@@ -138,10 +137,13 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
                     }
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.green,
+                    backgroundColor: Colors.blueAccent,
                     foregroundColor: Colors.white,
                   ),
-                  child: const Text("Sign Up", style: TextStyle(fontSize: 16)),
+                  child: const Text(
+                    "Ro'yxatdan o'tish",
+                    style: TextStyle(fontSize: 16),
+                  ),
                 ),
               ),
 
@@ -150,12 +152,12 @@ class _CreateAccountPageState extends State<CreateAccountPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  const Text("Already have an account?"),
+                  const Text("Sizda akkaunt bormi?"),
                   TextButton(
                     onPressed: () {
                       Navigator.pushNamed(context, "/login");
                     },
-                    child: const Text("Login"),
+                    child: const Text("Kirish"),
                   ),
                 ],
               ),

@@ -300,9 +300,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
 
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
-                  content: Text(
-                    "Online Payment Successful. Order Placed Successfully.",
-                  ),
+                  content: Text("Buyurtma muvaffaqiyatli amalga oshirildi."),
                 ),
               );
               // } catch (error) {
@@ -312,7 +310,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
               // }
             },
             icon: const Icon(Icons.lock_outline),
-            label: const Text("Proceed to Payment"),
+            label: const Text("to'lovni amalga oshirish"),
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.green,
               foregroundColor: Colors.white,

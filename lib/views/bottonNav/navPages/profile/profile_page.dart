@@ -2,6 +2,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:ovchi/providers/user_provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -36,13 +37,11 @@ class _ProfilePageState extends State<ProfilePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF0B7285),
+        backgroundColor: Colors.blueAccent,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset("assets/images/appbar.png", height: 40),
-            SizedBox(width: 8),
             Text(
               "Mening profilim",
               style: TextStyle(
@@ -67,7 +66,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   horizontal: 16,
                 ),
                 decoration: BoxDecoration(
-                  color: Color(0xFF0B7285),
+                  color: Colors.blueAccent,
                   borderRadius: const BorderRadius.only(
                     bottomLeft: Radius.circular(20),
                     bottomRight: Radius.circular(20),
@@ -140,7 +139,27 @@ class _ProfilePageState extends State<ProfilePage> {
               title: "Kuponlarim",
               onTap: () => Navigator.pushNamed(context, "/coupons"),
             ),
-
+            dividerWidget(),
+            buildItem(
+              icon: Icons.support_agent,
+              title: "support",
+              onTap: () => Navigator.pushNamed(context, "/support"),
+            ),
+            dividerWidget(),
+            buildItem(
+              icon: Icons.policy_outlined,
+              title: "terms and policies",
+              onTap: () async {
+                final Uri url = Uri.parse(
+                  "https://sites.google.com/view/ovchi-market/home",
+                );
+                if (!await launchUrl(url, mode: LaunchMode.platformDefault)) {
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(SnackBar(content: Text("url_launch_error")));
+                }
+              },
+            ),
             dividerWidget(),
 
             buildItem(

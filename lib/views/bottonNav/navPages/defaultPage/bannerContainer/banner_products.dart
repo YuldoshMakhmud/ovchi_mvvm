@@ -47,8 +47,8 @@ class _BannerProductsState extends State<BannerProducts> {
     int random = Random().nextInt(2);
 
     List<String> quotes = [
-      "Grab it for just 💲$price",
-      "Enjoy discounts of up to $discountPercentage%",
+      "Hoziroq harid qiling $price uzs",
+      "chegirma siz uchun $discountPercentage%",
     ];
 
     return Text(quotes[random], style: const TextStyle(color: Colors.green));

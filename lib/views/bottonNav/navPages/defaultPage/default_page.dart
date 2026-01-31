@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:ovchi/views/bottonNav/navPages/defaultPage/bannerContainer/banner_container.dart';
 import 'package:ovchi/views/bottonNav/navPages/defaultPage/category_container.dart';
 import 'package:ovchi/views/bottonNav/navPages/defaultPage/coupon_container.dart';
@@ -17,21 +18,13 @@ class _DefaultPageState extends State<DefaultPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF0B7285),
+        backgroundColor: Colors.blueAccent,
         title: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset("assets/images/appbar.png", height: 40),
+            Lottie.asset('assets/lottie/boat.json', height: 80),
             SizedBox(width: 8),
-            Text(
-              "Ovchi",
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
           ],
         ),
 

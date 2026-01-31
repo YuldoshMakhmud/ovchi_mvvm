@@ -21,19 +21,19 @@ class _UpdateOrderState extends State<UpdateOrder> {
         children: const [
           Icon(Icons.settings, color: Colors.blue),
           SizedBox(width: 8),
-          Text("Order Options"),
+          Text("buyurtmani yangilash"),
         ],
       ),
-      content: const Text("Choose what you want to do with this order."),
+      content: const Text("Quyidagi harakatlardan birini tanlang:"),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text("Close"),
+          child: const Text("Yopish"),
         ),
         ElevatedButton.icon(
           icon: const Icon(Icons.cancel, color: Colors.white),
-          label: const Text("Cancel Order"),
+          label: const Text("Buyurtmani bekor qilish"),
           style: ElevatedButton.styleFrom(
             backgroundColor: Colors.redAccent,
             foregroundColor: Colors.white,
@@ -48,7 +48,7 @@ class _UpdateOrderState extends State<UpdateOrder> {
               context: context,
               builder: (context) => ConfirmActionDialog(
                 dialogBodyText:
-                    "Once canceled, this order cannot be changed. To receive these items, you’ll need to place a new order.",
+                    "bekor qilinganda, buyurtmangizni qayta tiklay olmaysiz. Davom etmoqchimisiz?",
                 onYesCallback: () async {
                   await orderViewModel.updateOrderStatus(
                     docId: widget.orderData.id_order,
@@ -56,9 +56,7 @@ class _UpdateOrderState extends State<UpdateOrder> {
                   );
 
                   ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text("Order Cancelled Successfully."),
-                    ),
+                    const SnackBar(content: Text("buyurtma bekor qilindi.")),
                   );
 
                   Navigator.pop(context);

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:lottie/lottie.dart';
 import 'package:ovchi/viewModel/order_view_model.dart';
 import 'package:ovchi/views/bottonNav/home_page.dart';
 
@@ -55,7 +56,7 @@ class _OrdersPageState extends State<OrdersPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Color(0xFF0B7285),
+        backgroundColor: Colors.blueAccent,
         leading: IconButton(
           icon: Icon(Icons.arrow_back, color: Colors.white),
           onPressed: () {
@@ -69,8 +70,6 @@ class _OrdersPageState extends State<OrdersPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset("assets/images/appbar.png", height: 40),
-            SizedBox(width: 8),
             Text(
               " Buyurtmalarim",
               style: TextStyle(
@@ -93,11 +92,16 @@ class _OrdersPageState extends State<OrdersPage> {
             );
 
             if (orders.isEmpty) {
-              return const Center(
-                child: Text(
-                  "You haven't placed any order yet.",
-                  style: TextStyle(fontSize: 16, color: Colors.black54),
-                ),
+              return Column(
+                children: [
+                  Lottie.asset('assets/lottie/boat.json', height: 200),
+                  const Center(
+                    child: Text(
+                      "Sizda hali buyurtmalar mavjud emas.",
+                      style: TextStyle(fontSize: 16, color: Colors.black54),
+                    ),
+                  ),
+                ],
               );
             }
 
@@ -149,7 +153,7 @@ class _OrdersPageState extends State<OrdersPage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  "${totalQuantityCalculator(order.productsList)} items: ${order.total} UZS",
+                                  "${totalQuantityCalculator(order.productsList)} mahsulot: ${order.total} UZS",
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w600,

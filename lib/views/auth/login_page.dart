@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 
 import '../../viewModel/auth_view_model.dart';
 
@@ -24,18 +25,18 @@ class _LoginPageState extends State<LoginPage> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Image.asset("assets/images/login.jpg", width: 150),
-              SizedBox(height: 20),
+              Lottie.asset('assets/lottie/boat.json', width: 450),
+              SizedBox(height: 50),
 
               Text(
-                "Welcome Back",
+                "Xush kelibsiz",
                 style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
               ),
 
               SizedBox(height: 6),
 
               Text(
-                "Login to continue",
+                "marhamat, tizimga kiring",
                 style: TextStyle(fontSize: 16, color: Colors.grey.shade600),
               ),
 
@@ -48,8 +49,9 @@ class _LoginPageState extends State<LoginPage> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: TextFormField(
-                        validator: (value) =>
-                            value!.isEmpty ? "Email cannot be empty." : null,
+                        validator: (value) => value!.isEmpty
+                            ? "Email maydoni bo'sh bo'lmasin."
+                            : null,
                         controller: emailTextEditingController,
                         decoration: const InputDecoration(
                           border: OutlineInputBorder(),
@@ -64,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: TextFormField(
                         validator: (value) => value!.length < 8
-                            ? "Password should have at least 8 characters."
+                            ? "parol kamida 8 ta belgidan iborat bo'lishi kerak."
                             : null,
                         controller: passwordTextEditingController,
                         obscureText: true,
@@ -113,11 +115,11 @@ class _LoginPageState extends State<LoginPage> {
                           }
                         },
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: Colors.green,
+                          backgroundColor: Colors.blueAccent,
                           foregroundColor: Colors.white,
                         ),
                         child: const Text(
-                          "Login",
+                          "Kirish",
                           style: TextStyle(fontSize: 16),
                         ),
                       ),
@@ -128,12 +130,12 @@ class _LoginPageState extends State<LoginPage> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        const Text("Don't have an account?"),
+                        const Text("Sizda akkaunt bormi?"),
                         TextButton(
                           onPressed: () {
                             Navigator.pushNamed(context, "/signup");
                           },
-                          child: const Text("Sign Up"),
+                          child: const Text("Ro'yxatdan o'tish"),
                         ),
                       ],
                     ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:provider/provider.dart';
 import 'package:ovchi/providers/user_provider.dart';
 
@@ -36,23 +37,23 @@ class _HomePageState extends State<HomePage> {
         showUnselectedLabels: true,
         items: [
           BottomNavigationBarItem(
-            backgroundColor: Color(0xFF0B7285),
+            backgroundColor: Colors.blueAccent,
             icon: Icon(Icons.home_outlined),
             label: "Asosiy",
           ),
           BottomNavigationBarItem(
-            backgroundColor: Color(0xFF0B7285),
+            backgroundColor: Colors.blueAccent,
             icon: Icon(Icons.local_shipping_outlined),
             label: "Buyurtmalar",
           ),
           BottomNavigationBarItem(
-            backgroundColor: Color(0xFF0B7285),
+            backgroundColor: Colors.blueAccent,
             icon: Icon(Icons.shopping_cart_outlined),
             label: "Savat",
           ),
           BottomNavigationBarItem(
-            backgroundColor: Color(0xFF0B7285),
-            icon: ImageIcon(AssetImage("assets/images/profile.png")),
+            backgroundColor: Colors.blueAccent,
+            icon: Lottie.asset('assets/lottie/boat.json', height: 40),
             label: "Profil",
           ),
         ],

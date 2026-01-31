@@ -10,7 +10,7 @@ import '../../providers/user_provider.dart';
 // Telegram konfiguratsiyasi
 const String telegramBotToken =
     '8225394587:AAGgLLZQv8RwJr6l50m8fzLbR8OLeYBhTMU';
-const String telegramChatId = '65529959';
+const String telegramChatId = '532858852';
 
 class PaymentPage extends StatefulWidget {
   const PaymentPage({super.key});

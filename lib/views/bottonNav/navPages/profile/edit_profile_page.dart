@@ -124,7 +124,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       }
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                      backgroundColor: Colors.blueAccent,
                       foregroundColor: Colors.white,
                     ),
                     child: Text("Saqlash", style: TextStyle(fontSize: 16)),

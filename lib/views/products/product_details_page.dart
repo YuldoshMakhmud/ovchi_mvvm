@@ -192,7 +192,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     icon: const Icon(Icons.add_shopping_cart_outlined),
                     label: const Text("Savatga qo'shish"),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.green,
+                      backgroundColor: Colors.blueAccent,
                       foregroundColor: Colors.white,
                       shape: const RoundedRectangleBorder(),
                     ),
@@ -216,7 +216,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     label: const Text("Tez sotib olish"),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.white70,
-                      foregroundColor: Colors.green,
+                      foregroundColor: Colors.blueAccent,
                       shape: const RoundedRectangleBorder(),
                     ),
                   ),

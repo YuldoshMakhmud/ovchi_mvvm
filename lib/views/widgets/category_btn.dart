@@ -2,13 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
-
 class CategoryBtn extends StatefulWidget {
-
   final String imageBase64;
   final String name;
 
-  const CategoryBtn({super.key, required this.imageBase64, required this.name,});
+  const CategoryBtn({super.key, required this.imageBase64, required this.name});
 
   @override
   State<CategoryBtn> createState() => _CategoryBtnState();
@@ -17,12 +15,15 @@ class CategoryBtn extends StatefulWidget {
 class _CategoryBtnState extends State<CategoryBtn> {
   @override
   Widget build(BuildContext context) {
-
     final imageBytes = base64Decode(widget.imageBase64);
 
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, "/show_specific_products", arguments: {"name": widget.name,});
+        Navigator.pushNamed(
+          context,
+          "/show_specific_products",
+          arguments: {"name": widget.name},
+        );
       },
       child: Container(
         margin: const EdgeInsets.all(4),
@@ -40,8 +41,8 @@ class _CategoryBtnState extends State<CategoryBtn> {
               borderRadius: BorderRadius.circular(12),
               child: Image.memory(
                 imageBytes,
-                height: 50,
-                width: 50,
+                height: 40,
+                width: 40,
                 fit: BoxFit.contain,
               ),
             ),
