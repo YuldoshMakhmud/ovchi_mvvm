@@ -20,7 +20,7 @@ class UserProvider extends ChangeNotifier {
     getUserData();
   }
 
-  getUserData() {
+  void getUserData() {
     userStreamSubscription?.cancel();
 
     userStreamSubscription = userViewModel.retrieveUserData().listen((
@@ -38,7 +38,7 @@ class UserProvider extends ChangeNotifier {
     });
   }
 
-  declineProvider() {
+  void declineProvider() {
     userStreamSubscription?.cancel();
 
     nameOfUser = "";

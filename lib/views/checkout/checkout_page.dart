@@ -31,7 +31,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
   ProductViewModel productViewModel = ProductViewModel();
   CartViewModel cartViewModel = CartViewModel();
 
-  calculateDiscount(int discountPercentage, int totalCost) {
+  void calculateDiscount(int discountPercentage, int totalCost) {
     discountValue = (discountPercentage * totalCost) ~/ 100;
 
     setState(() {});
@@ -197,7 +197,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
                       style: const TextStyle(fontSize: 16),
                     ),
                     Text(
-                      "Extra Discount: - ${discountValue} UZS",
+                      "Extra Discount: - $discountValue UZS",
                       style: const TextStyle(fontSize: 16),
                     ),
 

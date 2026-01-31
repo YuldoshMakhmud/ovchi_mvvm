@@ -4,8 +4,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import '../models/cart_model.dart';
 
 class CartViewModel {
-
-  saveItemDataToCart({required CartModel cartItemData}) async {
+  Future<void> saveItemDataToCart({required CartModel cartItemData}) async {
     try {
       await FirebaseFirestore.instance
           .collection("users")
@@ -17,8 +16,7 @@ class CartViewModel {
             "quantity": FieldValue.increment(1),
           });
     } on FirebaseException catch (error) {
-
-      print("Error Message = " + error.code);
+      print("Error Message = ${error.code}");
 
       if (error.code == "not-found") {
         await FirebaseFirestore.instance
@@ -26,10 +24,7 @@ class CartViewModel {
             .doc(FirebaseAuth.instance.currentUser!.uid)
             .collection("cart")
             .doc(cartItemData.productID)
-            .set({
-              "product_id": cartItemData.productID,
-              "quantity": 1,
-            });
+            .set({"product_id": cartItemData.productID, "quantity": 1});
       }
     }
   }
@@ -49,7 +44,7 @@ class CartViewModel {
         .snapshots();
   }
 
-  removeItemFromCart({required String docID}) async {
+  Future<void> removeItemFromCart({required String docID}) async {
     await FirebaseFirestore.instance
         .collection("users")
         .doc(FirebaseAuth.instance.currentUser!.uid)
@@ -58,28 +53,25 @@ class CartViewModel {
         .delete();
   }
 
-  decrementQuantityCount({required String docID}) async {
+  Future<void> decrementQuantityCount({required String docID}) async {
     await FirebaseFirestore.instance
         .collection("users")
         .doc(FirebaseAuth.instance.currentUser!.uid)
         .collection("cart")
         .doc(docID)
-        .update({
-          "quantity": FieldValue.increment(-1),
-        });
+        .update({"quantity": FieldValue.increment(-1)});
   }
 
-  clearCart() async {
+  Future<void> clearCart() async {
     await FirebaseFirestore.instance
         .collection("users")
         .doc(FirebaseAuth.instance.currentUser!.uid)
         .collection("cart")
         .get()
         .then((cartItem) {
-      for (DocumentSnapshot dSnapshot in cartItem.docs) {
-        dSnapshot.reference.delete();
-      }
-    });
+          for (DocumentSnapshot dSnapshot in cartItem.docs) {
+            dSnapshot.reference.delete();
+          }
+        });
   }
-
 }

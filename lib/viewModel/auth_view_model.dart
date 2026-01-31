@@ -6,10 +6,16 @@ import 'package:provider/provider.dart';
 import '../providers/user_provider.dart';
 
 class AuthViewModel {
-
-  createUserAccountWithEmailAndPassword(String name, String userEmail, String userPassword) async {
+  Future<String> createUserAccountWithEmailAndPassword(
+    String name,
+    String userEmail,
+    String userPassword,
+  ) async {
     try {
-      await FirebaseAuth.instance.createUserWithEmailAndPassword(email: userEmail, password: userPassword);
+      await FirebaseAuth.instance.createUserWithEmailAndPassword(
+        email: userEmail,
+        password: userPassword,
+      );
 
       await storeUserData(name: name, userEmail: userEmail);
 
@@ -19,12 +25,12 @@ class AuthViewModel {
     }
   }
 
-  storeUserData({required String name, required String userEmail}) async {
+  Future<void> storeUserData({
+    required String name,
+    required String userEmail,
+  }) async {
     try {
-      Map<String, dynamic> userData = {
-        "name": name,
-        "email": userEmail,
-      };
+      Map<String, dynamic> userData = {"name": name, "email": userEmail};
       await FirebaseFirestore.instance
           .collection("users")
           .doc(FirebaseAuth.instance.currentUser!.uid)
@@ -34,11 +40,15 @@ class AuthViewModel {
     }
   }
 
-  loginWithEmailAndPassword(String userEmail, String userPassword, BuildContext context) async {
+  Future<String> loginWithEmailAndPassword(
+    String userEmail,
+    String userPassword,
+    BuildContext context,
+  ) async {
     try {
       await FirebaseAuth.instance.signInWithEmailAndPassword(
-          email: userEmail,
-          password: userPassword
+        email: userEmail,
+        password: userPassword,
       );
 
       Provider.of<UserProvider>(context, listen: false).getUserData();
@@ -48,5 +58,4 @@ class AuthViewModel {
       return ecp.message.toString();
     }
   }
-
 }

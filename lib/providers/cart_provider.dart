@@ -30,16 +30,16 @@ class CartProvider extends ChangeNotifier {
     super.dispose();
   }
 
-  declineProvider() {
+  void declineProvider() {
     cartStreamSubscription?.cancel();
     productStreamSubscription?.cancel();
   }
 
-  addItemDataToCart(CartModel cartItemData) {
+  void addItemDataToCart(CartModel cartItemData) {
     cartViewModel.saveItemDataToCart(cartItemData: cartItemData);
   }
 
-  getCartItemsData() {
+  void getCartItemsData() {
     isProgressing = true;
     cartStreamSubscription?.cancel();
     cartStreamSubscription = cartViewModel.fetchUserCart().listen((snapshot) {
@@ -61,7 +61,7 @@ class CartProvider extends ChangeNotifier {
     });
   }
 
-  getCartItemsProducts(List<String> uIDsList) {
+  void getCartItemsProducts(List<String> uIDsList) {
     productStreamSubscription?.cancel();
     productStreamSubscription = cartViewModel
         .fetchCartItemsProducts(uIDsList)
@@ -80,7 +80,7 @@ class CartProvider extends ChangeNotifier {
         });
   }
 
-  calculateTotalCost(
+  void calculateTotalCost(
     List<ProductModel> productsList,
     List<CartModel> cartItemsList,
   ) {
@@ -94,7 +94,7 @@ class CartProvider extends ChangeNotifier {
     });
   }
 
-  calculateTotalQuantity() {
+  void calculateTotalQuantity() {
     totalQuantity = 0;
 
     for (int i = 0; i < cartItemsList.length; i++) {
@@ -104,7 +104,7 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  deleteItemFromCart(String productID) {
+  void deleteItemFromCart(String productID) {
     cartViewModel.removeItemFromCart(docID: productID);
 
     getCartItemsData();
@@ -112,7 +112,7 @@ class CartProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  decreaseQuantityCount(String productID) async {
+  Future<void> decreaseQuantityCount(String productID) async {
     await cartViewModel.decrementQuantityCount(docID: productID);
     notifyListeners();
   }

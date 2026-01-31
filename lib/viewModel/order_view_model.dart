@@ -2,8 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 
 class OrderViewModel {
-
-  saveNewOrderInfo({required Map<String, dynamic> data}) async {
+  Future<void> saveNewOrderInfo({required Map<String, dynamic> data}) async {
     await FirebaseFirestore.instance.collection("orders").add(data);
   }
 
@@ -15,8 +14,13 @@ class OrderViewModel {
         .snapshots();
   }
 
-  updateOrderStatus({required String docId, required Map<String, dynamic> orderData}) async {
-    await FirebaseFirestore.instance.collection("orders").doc(docId).update(orderData);
+  Future<void> updateOrderStatus({
+    required String docId,
+    required Map<String, dynamic> orderData,
+  }) async {
+    await FirebaseFirestore.instance
+        .collection("orders")
+        .doc(docId)
+        .update(orderData);
   }
-
 }

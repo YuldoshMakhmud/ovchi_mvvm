@@ -39,7 +39,7 @@ class _CartItemState extends State<CartItem> {
     quantityCount = widget.chosenQuantity;
   }
 
-  incrementQuantity(int maxQuantity) {
+  void incrementQuantity(int maxQuantity) {
     if (quantityCount >= maxQuantity) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text("Maximum Quantity. Limit Reached.")),
@@ -55,7 +55,7 @@ class _CartItemState extends State<CartItem> {
     }
   }
 
-  decrementQuantity() {
+  void decrementQuantity() {
     if (quantityCount > 1) {
       Provider.of<CartProvider>(
         context,

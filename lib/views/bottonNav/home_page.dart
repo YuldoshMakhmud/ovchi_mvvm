@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:provider/provider.dart';
-import 'package:ovchi/providers/user_provider.dart';
 
 import 'navPages/cart_page.dart';
 import 'navPages/defaultPage/default_page.dart';
